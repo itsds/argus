@@ -322,12 +322,15 @@ class BackfillAgent(BaseAgent):
                     "correlation_id": context.correlation_id,
                 },
             )
+            # Save started_at before clearing — _clear_phase_state()
+            # sets self._started_at = None, same pattern as resume().
+            started_at = self._started_at
             self._clear_phase_state()
             return self._make_result(
                 context=context,
                 status="failure",
                 report={"error": str(exc)},
-                started_at=self._started_at,
+                started_at=started_at,
                 errors=[f"Graph execution failed: {exc}"],
             )
 
