@@ -66,7 +66,8 @@ D:\repos\argus/
 ├── experiments/
 │   ├── calculator_agent.py    # Phase 0 — ReAct learning agent
 │   ├── recon_live_test.py     # Phase 2 — Live integration test (real LLM)
-│   └── dlq_live_test.py       # Phase 3 — Live integration test (real LLM)
+│   ├── dlq_live_test.py       # Phase 3 — Live integration test (real LLM)
+│   └── backfill_live_test.py  # Phase 4 — Live integration test (two-phase HITL)
 └── .venv/
 ```
 
@@ -116,14 +117,14 @@ D:\repos\argus/
   - ✅ `agents/dlq_triage/agent.py` — Agent class (BaseAgent subclass, source_lane translation)
   - ✅ `tests/agents/test_dlq_agent.py` — Unit tests (7 test classes, mocked LLM)
   - ✅ `experiments/dlq_live_test.py` — Live integration test with real LLM (2 scenarios + requeue safety validation)
-- **Phase 4** (IN PROGRESS): Incident & Backfill Planning agent (human-in-the-loop)
+- **Phase 4** (COMPLETE): Incident & Backfill Planning agent (human-in-the-loop)
   - ✅ `tools/pipeline/backfill_tools.py` — 8 tools in 2 registries (5 investigation + 3 execution) with simulated data
   - ✅ `agents/backfill/state.py` — BackfillState with plan, approval_status, revision_feedback, two-level iteration control
   - ✅ `agents/backfill/prompts.py` — 3 system prompts (investigation, planning rubric, execution safety) + revision template
   - ✅ `agents/backfill/graph.py` — Plan-then-Execute + HITL interrupt/resume + rejection loop (8 nodes, 2 ToolNodes, 3 LLM configs, MemorySaver checkpointer)
   - ✅ `agents/backfill/agent.py` — BaseAgent subclass with two-phase invoke (invoke → needs_approval → resume, thread_id management, interrupt detection via graph_state.next, Command(resume=...))
-  - ⬜ `tests/agents/test_backfill_agent.py` — Unit tests including interrupt/resume/rejection flows
-  - ⬜ `experiments/backfill_live_test.py` — Live integration test with real LLM
+  - ✅ `tests/agents/test_backfill_agent.py` — Unit tests (10 test classes, 45 tests: interrupt/resume/rejection flows, guard rails, lazy graph, config integration)
+  - ✅ `experiments/backfill_live_test.py` — Live integration test (2 scenarios: gate3 approve + gate4 rejection loop, two-phase HITL, execution safety validation)
 - **Phase 5**: Spark Debugger agent (most complex)
 - **Phase 6**: Integration, testing, observability
 
